@@ -152,7 +152,7 @@ public class PlayerController : MonoBehaviour
 
             if (Physics.Raycast(ray, out RaycastHit hit, playerRange, pickupLayer))
             {
-                Item item = hit.collider.GetComponent<Item>();
+                PickupItem item = hit.collider.GetComponent<PickupItem>();
                 if (item != null)
                 {
                     item.OnPickup(inventoryManager);
@@ -184,19 +184,19 @@ public class PlayerController : MonoBehaviour
         if (attackPressed)
         {
             Ray ray = new Ray(playerCamera.position, playerCamera.forward);
+            Debug.Log("ATTACK PRESSED");
 
             if (Physics.Raycast(ray, out RaycastHit hit, playerRange, attackLayer))
             {
-                Enemy enemy = hit.collider.GetComponent<Enemy>();
-                if (enemy == null)
+                DamageableBase damageable = hit.collider.GetComponent<DamageableBase>();
+                if (damageable == null)
                 {
-                    enemy = hit.collider.GetComponentInParent<Enemy>();
+                    damageable = hit.collider.GetComponentInParent<DamageableBase>();
                 }
-                if (enemy != null)
+                if (damageable != null)
                 {
                     Debug.Log("HIT ENEMY");
-                    enemy.TakeDamage();
-                    enemy.ApplyKnockback(playerCamera.position);
+                    damageable.TakeDamage(1, playerCamera.position);
                 }
             }
 

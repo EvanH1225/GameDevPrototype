@@ -2,26 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Item : MonoBehaviour
-
+public class PickupItem : MonoBehaviour
 {
-    
     [SerializeField]
-    private string itemName;
+    private ItemData item;
 
     [SerializeField]
     private int quantity;
 
-    [SerializeField]
-    private Sprite sprite;
-
-    [TextArea]
-    [SerializeField]
-    private string itemDescription;
-
     public void OnPickup(InventoryManager inventory)
     {
-        int leftOverItems = inventory.AddItem(itemName, quantity, sprite, itemDescription);
+        int leftOverItems = inventory.AddItem(item);
         if (leftOverItems <= 0)
         {
             Destroy(gameObject);

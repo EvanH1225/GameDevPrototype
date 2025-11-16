@@ -39,16 +39,16 @@ public class ItemSlot : MonoBehaviour, IPointerClickHandler
         inventoryManager = GameObject.Find("InventoryCanvas").GetComponent<InventoryManager>();
     }
 
-    public int AddItem(string itemName, int quantity, Sprite itemSprite, string itemDescription){
+    public int AddItem(ItemData item) {
         if(isFull)
         {
-            return quantity;
+            return item.Quantity;
         }
 
-        this.itemName = itemName;
-        this.itemSprite = itemSprite;
-        itemImage.sprite = itemSprite;
-        this.itemDescription = itemDescription;
+        this.itemName = item.ItemName;
+        this.itemSprite = item.Sprite;
+        itemImage.sprite = item.Sprite;
+        this.itemDescription = item.ItemDescription;
         this.quantity += quantity;
         if (this.quantity >= maxNumberOfItems)
         {

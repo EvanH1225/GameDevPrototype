@@ -1,10 +1,9 @@
 // using System.Numerics;
 using UnityEngine;
 
-public class Enemy : MonoBehaviour
+public class Enemy : DamageableBase
 {
     public float speed = 3f;
-    public int health = 4;
     private Transform player;
     private Rigidbody rb;
 
@@ -12,7 +11,7 @@ public class Enemy : MonoBehaviour
 
     void Start()
     {
-        // Find the player by tag
+        health = 4;
         player = GameObject.FindGameObjectWithTag("Player").transform;
     }
 
@@ -38,15 +37,10 @@ public class Enemy : MonoBehaviour
         transform.LookAt(player);
 
     }
-
-    public void TakeDamage()
+    public override void TakeDamage(int amount, Vector3 sourcePosition)
     {
-        health -= 1;
-    }
-
-    public void TakeDamage(int damage)
-    {
-        health -= damage;
+        base.TakeDamage(amount, sourcePosition);
+        ApplyKnockback(sourcePosition);
     }
     
     public void ApplyKnockback(Vector3 sourcePosition)

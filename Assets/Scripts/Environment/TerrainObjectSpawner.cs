@@ -3,13 +3,19 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
+[System.Serializable]
+public class SpawnableObject
+{
+    public GameObject obj;
+    public int objectFrequency;
+}
+
 public class TerrainObjectSpawner : MonoBehaviour
 {
     public Terrain terrain;
     public float heightOffset = 0.5f;
 
-    public List<GameObject> objects;
-    public int objectFrequency = 500;
+    public List<SpawnableObject> spawnableObjects;
 
     private Transform parentFolder;
 
@@ -32,12 +38,12 @@ public class TerrainObjectSpawner : MonoBehaviour
         }
         parentFolder = existingFolder.transform;
 
-        foreach(var obj in objects)
+        foreach(var spawnableObject in spawnableObjects)
         {
-            Transform objGroup = new GameObject(obj.name + "_Group").transform;
+            Transform objGroup = new GameObject(spawnableObject.obj.name + "_Group").transform;
             objGroup.SetParent(parentFolder);
 
-            for(int i = 0; i < objectFrequency; i++)
+            for(int i = 0; i < spawnableObject.objectFrequency; i++)
             {
                 float randomX = Random.Range(0, terrainData.size.x);
                 float randomZ = Random.Range(0, terrainData.size.z);
@@ -50,7 +56,7 @@ public class TerrainObjectSpawner : MonoBehaviour
                 Vector3 spawnPos = new Vector3(randomX, height, randomZ);
                 Quaternion rotation = Quaternion.Euler(0, Random.Range(0, 360f), 0);
 
-                var instance = Instantiate(obj, spawnPos, rotation);
+                var instance = Instantiate(spawnableObject.obj, spawnPos, rotation);
                 instance.transform.SetParent(objGroup);
                 instance.tag = "Pickup";
             }
