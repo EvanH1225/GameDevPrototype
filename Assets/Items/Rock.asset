@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Rock
   m_EditorClassIdentifier: 
   sprite: {fileID: 0}
-  itemDescription: 
-  itemName: 
-  worldPrefab: {fileID: 0}
+  itemDescription: Rock used for crafting
+  itemName: Rock
+  worldPrefab: {fileID: 4140774597986965270, guid: 58cd8dc8c2359174baa15aa31e302c8b, type: 3}

@@ -14,9 +14,9 @@ public class EnemySpawner : MonoBehaviour
 
     void SpawnEnemy()
     {
-        // if (dayNightCycle.time < 0.2f || dayNightCycle.time > 0.8f)
-        // {
-        Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation);
-        // }
+        if (dayNightCycle.time < 0.2f || dayNightCycle.time > 0.8f)
+        {
+            Instantiate(enemyPrefab, spawnPoint.position, spawnPoint.rotation);
+        }
     }
 }

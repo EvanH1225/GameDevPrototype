@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Stick
   m_EditorClassIdentifier: 
   sprite: {fileID: 0}
-  itemDescription: 
-  itemName: 
-  worldPrefab: {fileID: 0}
+  itemDescription: Stick used for crafting
+  itemName: Stick
+  worldPrefab: {fileID: 4026988788687868377, guid: c0c32672766a81647b04690fc9ed3595, type: 3}

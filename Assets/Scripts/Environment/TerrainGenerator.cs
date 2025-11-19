@@ -8,6 +8,9 @@ using UnityEngine;
 
 public class TerrainGenerator : MonoBehaviour
 {
+    public delegate void TerrainReady();
+    public static event TerrainReady OnTerrainReady;
+
     public int width = 100;
     public int height = 100;
     public float depth = 20f;
@@ -22,6 +25,7 @@ public class TerrainGenerator : MonoBehaviour
     {
         Terrain terrain = GetComponent<Terrain>();
         terrain.terrainData = GenerateTerrain(terrain.terrainData);
+        OnTerrainReady?.Invoke();
     }
 
     TerrainData GenerateTerrain(TerrainData terrainData)

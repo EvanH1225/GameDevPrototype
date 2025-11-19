@@ -20,9 +20,19 @@ public class TerrainObjectSpawner : MonoBehaviour
     private Transform parentFolder;
 
     // Start is called before the first frame update
-    void Start()
+    // void Start()
+    // {
+    //     SpawnObjects();
+    // }
+
+     void OnEnable()
     {
-        SpawnObjects();
+        TerrainGenerator.OnTerrainReady += SpawnObjects;
+    }
+
+    void OnDisable()
+    {
+        TerrainGenerator.OnTerrainReady -= SpawnObjects;
     }
 
     // Update is called once per frame

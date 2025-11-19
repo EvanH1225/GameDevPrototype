@@ -184,19 +184,19 @@ public class PlayerController : MonoBehaviour
         if (attackPressed)
         {
             Ray ray = new Ray(playerCamera.position, playerCamera.forward);
-            Debug.Log("ATTACK PRESSED");
 
             if (Physics.Raycast(ray, out RaycastHit hit, playerRange, attackLayer))
             {
-                DamageableBase damageable = hit.collider.GetComponent<DamageableBase>();
-                if (damageable == null)
+                // --- Damageable ---
+                if (hit.collider.TryGetComponent<Damageable>(out var damageable))
                 {
-                    damageable = hit.collider.GetComponentInParent<DamageableBase>();
+                    damageable.Hit(1);
                 }
-                if (damageable != null)
+
+                // --- Knockbackable ---
+                if (hit.collider.TryGetComponent<Knockbackable>(out var knockback))
                 {
-                    Debug.Log("HIT ENEMY");
-                    damageable.TakeDamage(1, playerCamera.position);
+                    knockback.ApplyKnockback(playerCamera.forward);
                 }
             }
 
