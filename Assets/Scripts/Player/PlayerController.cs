@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Net.NetworkInformation;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -152,10 +153,9 @@ public class PlayerController : MonoBehaviour
 
             if (Physics.Raycast(ray, out RaycastHit hit, playerRange, pickupLayer))
             {
-                Item item = hit.collider.GetComponent<Item>();
-                if (item != null)
+                if (hit.collider.TryGetComponent<Pickupable>(out var pickupable))
                 {
-                    item.OnPickup(inventoryManager);
+                    pickupable.OnPickup(inventoryManager);
                 }
             }
 
@@ -187,16 +187,16 @@ public class PlayerController : MonoBehaviour
 
             if (Physics.Raycast(ray, out RaycastHit hit, playerRange, attackLayer))
             {
-                Enemy enemy = hit.collider.GetComponent<Enemy>();
-                if (enemy == null)
+                // --- Damageable ---
+                if (hit.collider.TryGetComponent<Damageable>(out var damageable))
                 {
-                    enemy = hit.collider.GetComponentInParent<Enemy>();
+                    damageable.Hit(1);
                 }
-                if (enemy != null)
+
+                // --- Knockbackable ---
+                if (hit.collider.TryGetComponent<Knockbackable>(out var knockback))
                 {
-                    Debug.Log("HIT ENEMY");
-                    enemy.TakeDamage();
-                    enemy.ApplyKnockback(playerCamera.position);
+                    knockback.ApplyKnockback(playerCamera.forward);
                 }
             }
 

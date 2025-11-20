@@ -36,21 +36,21 @@ public class InventoryManager : MonoBehaviour
         Cursor.lockState = isOpen ? CursorLockMode.None : CursorLockMode.Locked;
     }
 
-    public int AddItem(string itemName, int quantity, Sprite itemSprite, string itemDescription)
+    public int AddItem(ItemData item)
     {
         for(int i = 0; i < itemSlot.Length; i++)
         {
-            if(itemSlot[i].isFull == false && itemSlot[i].itemName == itemName || itemSlot[i].quantity == 0)
+            if(itemSlot[i].isFull == false && itemSlot[i].itemName == item.ItemName || itemSlot[i].quantity == 0)
             {
-                int leftOverItems = itemSlot[i].AddItem(itemName, quantity, itemSprite, itemDescription);
+                int leftOverItems = itemSlot[i].AddItem(item);
                 if(leftOverItems > 0)
                 {
-                    leftOverItems=AddItem(itemName, leftOverItems, itemSprite, itemDescription);
+                    leftOverItems=AddItem(item);
                 }
                 return leftOverItems;
             }
         }
-        return quantity;
+        return item.Quantity;
     }
 
     public void DeselectAllSlots()
