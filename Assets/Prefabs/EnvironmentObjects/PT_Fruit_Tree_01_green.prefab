@@ -259,7 +259,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09680b40dd8f0da4a979d9ac1add2344, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  itemPrefab: {fileID: 1668259477846182, guid: 93708c99868319d459bfeab2d57470d0, type: 3}
+  item: {fileID: 11400000, guid: 8bcd74969c711cc4dbd2e397783a9323, type: 2}
 --- !u!136 &1657405985844601793
 CapsuleCollider:
   m_ObjectHideFlags: 0

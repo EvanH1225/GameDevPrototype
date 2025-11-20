@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.UI;
 using UnityEngine;
 
 public class ItemStack
@@ -28,5 +29,11 @@ public class ItemData : ScriptableObject
     public int Quantity => quantity;
     public Sprite Sprite => sprite;
     public string ItemDescription => itemDescription;
+    public GameObject Prefab => worldPrefab;
+
+    public void SetQuantity(int amount)
+    {
+        quantity = amount;
+    }
 
 }

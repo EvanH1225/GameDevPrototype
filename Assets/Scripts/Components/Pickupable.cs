@@ -12,14 +12,10 @@ public class Pickupable : MonoBehaviour
 
     public void OnPickup(InventoryManager inventory)
     {
-        int leftOverItems = inventory.AddItem(item);
-        if (leftOverItems <= 0)
+        item.SetQuantity(inventory.AddItem(item));
+        if (item.Quantity <= 0)
         {
             Destroy(gameObject);
-        }
-        else
-        {
-            quantity = leftOverItems;
         }
     }
 }

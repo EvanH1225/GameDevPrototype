@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Net.NetworkInformation;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -152,10 +153,9 @@ public class PlayerController : MonoBehaviour
 
             if (Physics.Raycast(ray, out RaycastHit hit, playerRange, pickupLayer))
             {
-                PickupItem item = hit.collider.GetComponent<PickupItem>();
-                if (item != null)
+                if (hit.collider.TryGetComponent<Pickupable>(out var pickupable))
                 {
-                    item.OnPickup(inventoryManager);
+                    pickupable.OnPickup(inventoryManager);
                 }
             }
 

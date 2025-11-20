@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3620098201178672556}
   - component: {fileID: 8387729503606520541}
-  - component: {fileID: 3756238480288790668}
   - component: {fileID: 2290847882062546646}
+  - component: {fileID: 4019996808242834695}
   m_Layer: 3
   m_Name: PT_Generic_Rock_01
   m_TagString: Pickup
@@ -64,22 +64,6 @@ LODGroup:
     renderers:
     - renderer: {fileID: 4901771407451701469}
   m_Enabled: 1
---- !u!114 &3756238480288790668
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4140774597986965270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68ab3dd6a446bde4ba98fa9f3e9f5861, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemName: Rock
-  quantity: 1
-  sprite: {fileID: 21300048, guid: 34ecf51bcd3f4424eafda7dafd885bd0, type: 3}
-  itemDescription: 
 --- !u!65 &2290847882062546646
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -101,6 +85,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4019996808242834695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4140774597986965270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c7dd84f72e935e4ebf08b0b63c3d430, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  item: {fileID: 11400000, guid: 2a6a465fa76853046abea12af44af8c2, type: 2}
+  quantity: 1
 --- !u!1 &5215970427928307999
 GameObject:
   m_ObjectHideFlags: 0
